@@ -1,0 +1,38 @@
+          Date & String 
+
+1. Write SQL command to get a substring 'Afternoon' from 'Good Afternoon' and find the length of the final substring. All should be covered in a single SQL command.
+
+
+SELECT LENGTH(SUBSTRING('Good Afternoon', 6)) AS Substring_Length;
+
+SUBSTRING('Good Afternoon', 6) → extracts Afternoon
+LENGTH() → returns the length of Afternoon
+
+Output = 9
+
+SELECT LEN(SUBSTRING('Good Afternoon', 6, LEN('Good Afternoon'))) AS Substring_Length;
+
+Using SUBSTRING to extract the required text and LENGTH/LEN to find its length can be done in a single SQL query.
+
+_______________ X ______________
+
+
+2. Write a SQL command to print future date 7days from today. Also print the day (monday or tuesday like that) of that date.
+
+SELECT 
+    DATE_ADD(CURDATE(), INTERVAL 7 DAY) AS Future_Date,
+    DAYNAME(DATE_ADD(CURDATE(), INTERVAL 7 DAY)) AS Day_Name;
+
+Future_Date  | Day_Name
+-----------------------
+2025-01-02   | Thursday
+
+SELECT 
+    DATEADD(DAY, 7, GETDATE()) AS Future_Date,
+    DATENAME(WEEKDAY, DATEADD(DAY, 7, GETDATE())) AS Day_Name;
+
+CURDATE() → Returns today’s date
+
+DATE_ADD(..., INTERVAL 7 DAY) → Adds 7 days to today
+
+DAYNAME() → Returns the day name (Monday, Tuesday, etc.)
